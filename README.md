@@ -11,23 +11,24 @@ The primary purpose of this repository is to serve static HTML pages required by
 
 By hosting these pages here, we ensure they are always accessible, transparent, and easy to update.
 
-## How to Get the Public URL for App Store Connect
+To use these pages in App Store Connect (e.g., for the "Privacy Policy URL" field), you need a public link. We use **GitHub Pages** to host these files.
 
-To use these pages in App Store Connect (e.g., for the "Privacy Policy URL" field), you need a public link. The easiest way to get one is by enabling **GitHub Pages** for this repository.
+### Your App Store Connect URLs
 
-### Instructions using GitHub Pages:
+When submitting the app to the App Store, here are the direct URLs you should use:
 
-1.  **Push to GitHub:** Ensure this repository is pushed to your personal or organization's GitHub account and is set to **Public** (so the pages are publicly accessible).
-2.  **Go to Repository Settings:** In your GitHub repository, click on the **Settings** tab.
-3.  **Navigate to Pages:** In the left sidebar, under "Code and automation," click on **Pages**.
-4.  **Enable GitHub Pages:**
-    *   Under **Build and deployment**, look for the **Source** section.
-    *   Select **Deploy from a branch**.
-    *   Under **Branch**, select your main branch (e.g., `main` or `master`) and leave the folder as `/ (root)`.
-    *   Click **Save**.
-5.  **Wait for Deployment:** GitHub will take a minute or two to build and deploy your site. You can refresh the Pages settings screen to see the progress.
-6.  **Get Your URL:** Once deployed, GitHub will display a message at the top of the Pages settings screen like: *"Your site is live at https://[your-username].github.io/GigTune-support/"*
-7.  **Use the URL:** Your Privacy Policy URL will be the base URL plus the filename:
-    `https://[your-username].github.io/GigTune-support/privacy-policy.html`
+*   **Privacy Policy URL:**  
+    👉 `https://mdelamata.github.io/GigTune-support/privacy-policy.html`
 
-Copy this final URL and paste it into the required field in App Store Connect.
+*   **Support URL (Optional - Root):**  
+    👉 `https://mdelamata.github.io/GigTune-support/`
+    *(This points to the `index.html` file to prevent 404 errors when visitors go to the root domain).*
+
+### Setup Instructions (If needed again):
+
+1.  Make sure this repository is public.
+2.  Go to the repository **Settings**.
+3.  Navigate to **Pages** in the left sidebar.
+4.  Under **Build and deployment**, select **Deploy from a branch**.
+5.  Select your main branch (e.g., `main`) and leave the folder as `/ (root)`.
+6.  Click **Save**. It will be live at `https://mdelamata.github.io/GigTune-support/` in a few minutes.
