@@ -18,10 +18,10 @@ To use these pages in App Store Connect (e.g., for the "Privacy Policy URL" fiel
 When submitting the app to the App Store, here are the direct URLs you should use:
 
 *   **Privacy Policy URL:**  
-    👉 `https://mdelamata.github.io/GigTune-support/privacy-policy.html`
+    👉 `https://mdelamata.github.io/gigtune-support/privacy-policy.html`
 
 *   **Support URL (Optional - Root):**  
-    👉 `https://mdelamata.github.io/GigTune-support/`
+    👉 `https://mdelamata.github.io/gigtune-support/`
     *(This points to the `index.html` file to prevent 404 errors when visitors go to the root domain).*
 
 ### Setup Instructions (If needed again):
@@ -31,4 +31,4 @@ When submitting the app to the App Store, here are the direct URLs you should us
 3.  Navigate to **Pages** in the left sidebar.
 4.  Under **Build and deployment**, select **Deploy from a branch**.
 5.  Select your main branch (e.g., `main`) and leave the folder as `/ (root)`.
-6.  Click **Save**. It will be live at `https://mdelamata.github.io/GigTune-support/` in a few minutes.
+6.  Click **Save**. It will be live at `https://mdelamata.github.io/gigtune-support/` in a few minutes.
