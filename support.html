@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GigTune — Support</title>
+    <meta name="description"
+        content="Get help with GigTune, the ultimate setlist and gig management app for musicians.">
+    <style>
+        :root {
+            --primary: #7C5CFC;
+            --bg: #0E0E12;
+            --card: #1A1A24;
+            --text: #E4E4EC;
+            --text2: #9999AA;
+            --border: #2A2A38;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 60px 24px 80px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .app-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            clip-path: url(#ios-icon-mask);
+            -webkit-clip-path: url(#ios-icon-mask);
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .header p {
+            color: var(--text2);
+            margin-top: 6px;
+            font-size: 16px;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 20px;
+        }
+
+        .card h2 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card h2 .icon {
+            font-size: 22px;
+        }
+
+        .card p,
+        .card li {
+            color: var(--text2);
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .card ul li {
+            padding: 6px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .card ul li::before {
+            content: "›";
+            position: absolute;
+            left: 4px;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .card a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .card a:hover {
+            text-decoration: underline;
+        }
+
+        /* Contact button */
+        .contact-btn {
+            display: inline-block;
+            background: var(--primary);
+            color: #fff;
+            padding: 12px 28px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            margin-top: 8px;
+            transition: opacity 0.2s;
+        }
+
+        .contact-btn:hover {
+            opacity: 0.85;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 48px;
+            color: var(--text2);
+            font-size: 13px;
+        }
+
+        .footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        @media (prefers-color-scheme: light) {
+            :root {
+                --bg: #F5F5FA;
+                --card: #FFFFFF;
+                --text: #1A1A2E;
+                --text2: #6B6B80;
+                --border: #E0E0EA;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <div class="header">
+            <!-- iOS superellipse mask -->
+            <svg width="0" height="0" style="position:absolute">
+                <defs>
+                    <clipPath id="ios-icon-mask" clipPathUnits="objectBoundingBox">
+                        <path
+                            d="M 0.5,0 C 0.79,0 0.91,0.01 0.95,0.05 C 0.99,0.09 1,0.21 1,0.5 C 1,0.79 0.99,0.91 0.95,0.95 C 0.91,0.99 0.79,1 0.5,1 C 0.21,1 0.09,0.99 0.05,0.95 C 0.01,0.91 0,0.79 0,0.5 C 0,0.21 0.01,0.09 0.05,0.05 C 0.09,0.01 0.21,0 0.5,0 Z" />
+                    </clipPath>
+                </defs>
+            </svg>
+            <img src="resources/Icon-1024.png" alt="GigTune App Icon" class="app-icon">
+            <h1>GigTune Support</h1>
+            <p>We're here to help you make the most of GigTune.</p>
+        </div>
+
+        <div class="card">
+            <h2><span class="icon">📬</span> Contact Us</h2>
+            <p>Have a question, found a bug, or want to suggest a feature? We'd love to hear from you.</p>
+            <br>
+            <a href="mailto:gigtune.app@proton.me" class="contact-btn">Email Support</a>
+        </div>
+
+        <div class="card">
+            <h2><span class="icon">❓</span> Frequently Asked Questions</h2>
+            <ul>
+                <li><strong>How do I create a setlist?</strong><br>
+                    Tap the <strong>+</strong> button on the Gigs tab, add a gig with a date and venue, then add songs
+                    to its setlist.</li>
+                <li><strong>Can I transpose chords?</strong><br>
+                    Yes! Open any song and tap <strong>Reader Mode</strong>. Use the transpose controls at the bottom to
+                    shift the key up or down.</li>
+                <li><strong>How do I switch between American and European notation?</strong><br>
+                    In Reader Mode, use the segmented control to toggle between <strong>C D E</strong> and <strong>Do Re
+                        Mi</strong> notation.</li>
+                <li><strong>Can I import songs from Apple Music?</strong><br>
+                    Yes. Open a gig's setlist, tap the import button, and select <strong>Import playlist from Apple
+                        Music</strong> to add songs directly.</li>
+                <li><strong>How do I back up my data?</strong><br>
+                    Go to <strong>Settings → Export All Data</strong> to create a <code>.gtune</code> backup file you
+                    can share or save.</li>
+                <li><strong>Does GigTune sync across devices?</strong><br>
+                    Yes, GigTune uses iCloud to keep your gigs and songs in sync automatically.</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2><span class="icon">🔒</span> Privacy</h2>
+            <p>GigTune respects your privacy. Your data is stored locally on your device and synced via iCloud. We do
+                not collect personal information. Read our full <a href="privacy-policy.html">Privacy Policy</a>.</p>
+        </div>
+
+        <div class="footer">
+            <p>&copy; 2025 GigTune. All rights reserved.</p>
+            <p style="margin-top: 6px;"><a href="privacy-policy.html">Privacy Policy</a></p>
+        </div>
+
+    </div>
+</body>
+
+</html>
