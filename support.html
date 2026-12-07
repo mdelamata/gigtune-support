@@ -1,229 +1,213 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GigTune — Support</title>
-    <meta name="description"
-        content="Get help with GigTune, the ultimate setlist and gig management app for musicians.">
-    <style>
-        :root {
-            --primary: #7C5CFC;
-            --bg: #0E0E12;
-            --card: #1A1A24;
-            --text: #E4E4EC;
-            --text2: #9999AA;
-            --border: #2A2A38;
-        }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GigTune Support</title>
+<meta name="description" content="Help with GigTune: setlists, transposing chords, notation, backups and iCloud sync.">
+<meta name="theme-color" content="#EC7F13">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="pages.css">
+<style>
+.search{display:block;position:relative;margin-top:30px;max-width:560px}
+.search input{width:100%;height:60px;border:0;border-radius:20px;padding:0 20px 0 54px;font:inherit;font-size:17px;font-weight:500;color:var(--ink);background:#fff;box-shadow:0 18px 40px rgba(90,40,0,.22);outline:none;-webkit-appearance:none;appearance:none}
+.search input:focus{box-shadow:0 18px 40px rgba(90,40,0,.22),0 0 0 4px rgba(255,255,255,.45)}
+.search input::placeholder{color:#A9A099}
+.search svg{position:absolute;left:20px;top:50%;translate:0 -50%;width:20px;height:20px;color:var(--secondary)}
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:-52px;position:relative;z-index:3}
+.cat{display:flex;gap:14px;align-items:center;padding:20px;border-radius:24px;background:#fff;color:var(--ink);text-decoration:none;box-shadow:0 14px 34px rgba(23,17,13,.08);transition:transform .2s,box-shadow .2s}
+.cat:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(23,17,13,.12)}
+.cat .ic{flex:none;width:48px;height:48px;border-radius:16px;display:grid;place-items:center;font-size:22px}
+.cat b{display:block;font-size:17px;font-weight:700}
+.cat small{font-size:13px;color:var(--secondary)}
 
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.6;
-            -webkit-font-smoothing: antialiased;
-        }
+.group{margin-top:64px;scroll-margin-top:90px}
+.group h2{font-size:clamp(28px,4vw,40px);font-weight:700;letter-spacing:-.03em;line-height:1.05;margin:10px 0 22px}
+.group .eyebrow{color:var(--orange-deep)}
+.qs{display:grid;gap:10px}
+details{background:#fff;border-radius:22px;transition:box-shadow .25s}
+details[open]{box-shadow:0 14px 34px rgba(23,17,13,.08)}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:20px 22px;font-size:17px;font-weight:600;letter-spacing:-.01em}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;margin-left:auto;width:30px;height:30px;border-radius:50%;background:var(--orange-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C9650A' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center/14px no-repeat;transition:transform .3s,background-color .3s}
+details[open] summary::after{transform:rotate(135deg);background-color:#FAD9B5}
+summary:focus-visible{outline:3px solid var(--orange);outline-offset:2px;border-radius:22px}
+.ans{padding:0 22px 22px;color:var(--body);font-size:16px;line-height:1.65}
+.ans strong{color:var(--ink);font-weight:600}
+.ans .path{display:inline-block;padding:1px 8px;border-radius:8px;background:var(--fill);color:var(--ink);font-weight:600;white-space:nowrap}
+mark{background:#FFE1B8;color:inherit;border-radius:4px;padding:0 2px}
+.empty{display:none;text-align:center;padding:48px 20px;color:var(--secondary);font-size:17px}
+.empty b{display:block;font-size:22px;color:var(--ink);margin-bottom:6px}
 
-        .container {
-            max-width: 680px;
-            margin: 0 auto;
-            padding: 60px 24px 80px;
-        }
+.privacy{margin-top:64px;display:flex;gap:20px;align-items:center}
+.privacy .ic{flex:none;width:56px;height:56px;border-radius:18px;background:var(--orange-soft);display:grid;place-items:center;font-size:26px}
+.privacy h3{font-size:20px;letter-spacing:-.02em;margin-bottom:6px}
+.privacy p{color:var(--body);line-height:1.6}
 
-        /* Header */
-        .header {
-            text-align: center;
-            margin-bottom: 48px;
-        }
+.contact{margin-top:24px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;background:var(--espresso);color:#F4EEE8;border-radius:32px;padding:40px;position:relative;overflow:hidden}
+.contact > div{position:relative;z-index:2}
+.contact h2{font-size:clamp(28px,4vw,40px);font-weight:700;letter-spacing:-.03em;margin:10px 0 10px}
+.contact p{opacity:.75;line-height:1.55;max-width:30em}
+.contact .eyebrow{color:#FFA94D}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 22px;border-radius:999px;background:var(--orange);color:#fff;text-decoration:none;font-weight:600;font-size:16px;border:0;font-family:inherit;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:#3F2E25}
+.contact .wave{position:absolute;z-index:0;width:45%;height:120%;opacity:.5}
 
-        .app-icon {
-            width: 80px;
-            height: 80px;
-            margin: 0 auto 20px;
-            clip-path: url(#ios-icon-mask);
-            -webkit-clip-path: url(#ios-icon-mask);
-        }
-
-        .header h1 {
-            font-size: 28px;
-            font-weight: 700;
-            letter-spacing: -0.5px;
-        }
-
-        .header p {
-            color: var(--text2);
-            margin-top: 6px;
-            font-size: 16px;
-        }
-
-        /* Cards */
-        .card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 28px;
-            margin-bottom: 20px;
-        }
-
-        .card h2 {
-            font-size: 18px;
-            font-weight: 600;
-            margin-bottom: 12px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .card h2 .icon {
-            font-size: 22px;
-        }
-
-        .card p,
-        .card li {
-            color: var(--text2);
-            font-size: 15px;
-            line-height: 1.7;
-        }
-
-        .card ul {
-            list-style: none;
-            padding: 0;
-        }
-
-        .card ul li {
-            padding: 6px 0;
-            padding-left: 20px;
-            position: relative;
-        }
-
-        .card ul li::before {
-            content: "›";
-            position: absolute;
-            left: 4px;
-            color: var(--primary);
-            font-weight: 700;
-        }
-
-        .card a {
-            color: var(--primary);
-            text-decoration: none;
-            font-weight: 500;
-        }
-
-        .card a:hover {
-            text-decoration: underline;
-        }
-
-        /* Contact button */
-        .card .contact-btn {
-            display: inline-block;
-            background: var(--primary);
-            color: #ffffff;
-            padding: 12px 28px;
-            border-radius: 12px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 15px;
-            margin-top: 8px;
-            transition: opacity 0.2s;
-        }
-
-        .card .contact-btn:hover {
-            opacity: 0.85;
-            color: #ffffff;
-            text-decoration: none;
-        }
-
-        /* Footer */
-        .footer {
-            text-align: center;
-            margin-top: 48px;
-            color: var(--text2);
-            font-size: 13px;
-        }
-
-        .footer a {
-            color: var(--primary);
-            text-decoration: none;
-        }
-
-        @media (prefers-color-scheme: light) {
-            :root {
-                --bg: #F5F5FA;
-                --card: #FFFFFF;
-                --text: #1A1A2E;
-                --text2: #6B6B80;
-                --border: #E0E0EA;
-            }
-        }
-    </style>
+@media (max-width:760px){
+  .cats{grid-template-columns:1fr;margin-top:-40px}
+  .contact{grid-template-columns:minmax(0,1fr);padding:30px 24px}
+  .privacy{align-items:flex-start}
+  summary{padding:18px;font-size:16px}
+  .ans{padding:0 18px 18px}
+}
+</style>
 </head>
-
 <body>
-    <div class="container">
+<div id="bar"></div>
+<nav id="nav"><div class="wrap">
+  <a class="brand" href="index.html"><img src="img/icon.png" alt="">GigTune</a>
+  <div class="navr">
+    <a class="navlink" href="support.html" aria-current="page">Support</a>
+    <a class="navlink" href="privacy-policy.html">Privacy</a>
+    <a class="navcta" href="https://apps.apple.com/app/id6759410680">Get the app</a>
+  </div>
+</div></nav>
 
-        <div class="header">
-            <!-- iOS superellipse mask -->
-            <svg width="0" height="0" style="position:absolute">
-                <defs>
-                    <clipPath id="ios-icon-mask" clipPathUnits="objectBoundingBox">
-                        <path
-                            d="M 0.5,0 C 0.79,0 0.91,0.01 0.95,0.05 C 0.99,0.09 1,0.21 1,0.5 C 1,0.79 0.99,0.91 0.95,0.95 C 0.91,0.99 0.79,1 0.5,1 C 0.21,1 0.09,0.99 0.05,0.95 C 0.01,0.91 0,0.79 0,0.5 C 0,0.21 0.01,0.09 0.05,0.05 C 0.09,0.01 0.21,0 0.5,0 Z" />
-                    </clipPath>
-                </defs>
-            </svg>
-            <img src="resources/Icon-1024.png" alt="GigTune App Icon" class="app-icon">
-            <h1>GigTune Support</h1>
-            <p>We're here to help you make the most of GigTune.</p>
-        </div>
+<header class="top">
+  <div class="wave" data-n="28" aria-hidden="true"></div>
+  <div class="wrap">
+    <span class="eyebrow">Support</span>
+    <h1>How can we help?</h1>
+    <p>We're here to help you make the most of GigTune. If you can't find an answer below, email us directly.</p>
+    <label class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Search: transpose, backup…" aria-label="Search the questions" autocomplete="off">
+    </label>
+  </div>
+</header>
 
-        <div class="card">
-            <h2><span class="icon">📬</span> Contact Us</h2>
-            <p>Have a question, found a bug, or want to suggest a feature? We'd love to hear from you.</p>
-            <br>
-            <a href="mailto:gigtune.app@proton.me" class="contact-btn">Email Support</a>
-        </div>
-
-        <div class="card">
-            <h2><span class="icon">❓</span> Frequently Asked Questions</h2>
-            <ul>
-                <li><strong>How do I create a setlist?</strong><br>
-                    Tap the <strong>+</strong> button on the Gigs tab, add a gig with a date and venue, then add songs
-                    to its setlist.</li>
-                <li><strong>Can I transpose chords?</strong><br>
-                    Yes! Open any song and tap <strong>Reader Mode</strong>. Use the transpose controls at the bottom to
-                    shift the key up or down.</li>
-                <li><strong>How do I switch between American and European notation?</strong><br>
-                    In Reader Mode, use the segmented control to toggle between <strong>C D E</strong> and <strong>Do Re
-                        Mi</strong> notation.</li>
-
-                <li><strong>How do I back up my data?</strong><br>
-                    Go to <strong>Settings → Export All Data</strong> to create a <code>.gtune</code> backup file you
-                    can share or save.</li>
-                <li><strong>Does GigTune sync across devices?</strong><br>
-                    Yes, GigTune uses iCloud to keep your gigs and songs in sync automatically.</li>
-            </ul>
-        </div>
-
-        <div class="card">
-            <h2><span class="icon">🔒</span> Privacy</h2>
-            <p>GigTune respects your privacy. Your data is stored locally on your device and synced via iCloud. We do
-                not collect personal information. Read our full <a href="privacy-policy.html">Privacy Policy</a>.</p>
-        </div>
-
-        <div class="footer">
-            <p>&copy; 2025 GigTune. All rights reserved.</p>
-            <p style="margin-top: 6px;"><a href="privacy-policy.html">Privacy Policy</a></p>
-        </div>
-
+<main>
+  <div class="wrap">
+    <div class="cats">
+      <a class="cat" href="#setlists"><span class="ic" style="background:#FDEBD8">🎤</span><span><b>Gigs &amp; setlists</b><small>Creating a setlist</small></span></a>
+      <a class="cat" href="#chords"><span class="ic" style="background:#FFF3D1">🎸</span><span><b>Chords</b><small>Transpose, notation</small></span></a>
+      <a class="cat" href="#data"><span class="ic" style="background:#F3EDE8">☁️</span><span><b>Data &amp; sync</b><small>Backups, iCloud</small></span></a>
     </div>
-</body>
 
+    <section class="group" id="setlists">
+      <span class="eyebrow">Gigs &amp; setlists</span>
+      <h2>Getting started</h2>
+      <div class="qs">
+        <details><summary>How do I create a setlist?</summary>
+          <div class="ans">Tap the <strong>+</strong> button on the Gigs tab, add a gig with a date and venue, then add songs to its setlist.</div></details>
+      </div>
+    </section>
+
+    <section class="group" id="chords">
+      <span class="eyebrow">Chords</span>
+      <h2>Keys and notation</h2>
+      <div class="qs">
+        <details><summary>Can I transpose chords?</summary>
+          <div class="ans">Yes! Open any song and tap <strong>Reader Mode</strong>. Use the transpose controls at the bottom to shift the key up or down. You can also <a href="index.html#try">try it on our home page</a>.</div></details>
+        <details><summary>How do I switch between American and European notation?</summary>
+          <div class="ans">In Reader Mode, use the segmented control to toggle between <strong>C D E</strong> and <strong>Do Re Mi</strong> notation.</div></details>
+      </div>
+    </section>
+
+    <section class="group" id="data">
+      <span class="eyebrow">Data &amp; sync</span>
+      <h2>Your songs, safe</h2>
+      <div class="qs">
+        <details><summary>How do I back up my data?</summary>
+          <div class="ans">Go to <span class="path">Settings → Export All Data</span> to create a <code>.gtune</code> backup file you can share or save.</div></details>
+        <details><summary>Does GigTune sync across devices?</summary>
+          <div class="ans">Yes, GigTune uses iCloud to keep your gigs and songs in sync automatically.</div></details>
+      </div>
+    </section>
+
+    <div class="empty" id="empty"><b>No answers for that yet</b>Try another word, or email us below.</div>
+
+    <section class="card privacy rv">
+      <span class="ic" aria-hidden="true">🔒</span>
+      <div>
+        <h3>Privacy</h3>
+        <p>GigTune respects your privacy. Your data is stored locally on your device and synced via iCloud. We do not collect personal information. Read our full <a href="privacy-policy.html">Privacy Policy</a>.</p>
+      </div>
+    </section>
+
+    <section class="contact rv">
+      <div class="wave" data-n="18" aria-hidden="true"></div>
+      <div>
+        <span class="eyebrow">Contact us</span>
+        <h2>Still need help?</h2>
+        <p>Have a question, found a bug, or want to suggest a feature? We'd love to hear from you.</p>
+      </div>
+      <div class="actions">
+        <a class="btn" href="mailto:gigtune.app@proton.me">✉ Email Support</a>
+        <button class="btn ghost" id="copy" type="button" data-email="gigtune.app@proton.me">Copy address</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <a href="index.html">Home</a>·<a href="privacy-policy.html">Privacy Policy</a>
+  <p>© 2026 GigTune. All rights reserved.</p>
+</footer>
+
+<script>
+(()=>{
+const $=(s,c=document)=>[...c.querySelectorAll(s)];
+const nav=document.getElementById('nav'), bar=document.getElementById('bar');
+function onScroll(){const y=scrollY,max=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(max>0?y/max:0)+')';nav.classList.toggle('solid',y>40)}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+$('.rv').forEach(el=>io.observe(el));
+
+// waveform bars, like the icon
+const H=[18,30,44,60,74,88,100,86,70,52,36,46,64,82,96,80,60,42,28,18];
+$('.wave').forEach(w=>{const n=+w.dataset.n;for(let i=0;i<n;i++){const b=document.createElement('i');b.style.setProperty('--v',H[Math.floor(i/n*H.length)]);b.style.setProperty('--d',(i*.13).toFixed(2));w.appendChild(b)}});
+
+// open one answer at a time
+const items=$('details'), q=document.getElementById('q'), empty=document.getElementById('empty');
+items.forEach(d=>d.addEventListener('toggle',()=>{if(d.open)items.forEach(o=>{if(o!==d&&!q.value)o.open=false})}));
+
+// search: filter questions and highlight matches
+items.forEach(d=>{const sm=d.querySelector('summary');sm.innerHTML='<span>'+sm.innerHTML+'</span>';d.dataset.s=sm.innerHTML;d.dataset.a=d.querySelector('.ans').innerHTML});
+const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+function mark(html,re){return html.replace(/(<[^>]+>)|([^<]+)/g,(m,tag,text)=>tag||text.replace(re,'<mark>$&</mark>'))}
+let t;
+q.addEventListener('input',()=>{clearTimeout(t);t=setTimeout(filter,120)});
+function filter(){
+  const v=q.value.trim(); let shown=0;
+  const re=v?new RegExp(esc(v),'gi'):null;
+  items.forEach(d=>{
+    const s=d.querySelector('summary'), a=d.querySelector('.ans');
+    if(!re){s.innerHTML=d.dataset.s;a.innerHTML=d.dataset.a;d.hidden=false;d.open=false;return}
+    const hit=d.textContent.toLowerCase().includes(v.toLowerCase());
+    d.hidden=!hit; if(hit){shown++;s.innerHTML=mark(d.dataset.s,re);a.innerHTML=mark(d.dataset.a,re);d.open=true}
+  });
+  $('.group').forEach(g=>g.hidden=re&&!g.querySelector('details:not([hidden])'));
+  empty.style.display=re&&!shown?'block':'none';
+}
+
+// deep link: support.html#backup opens the matching question
+if(location.hash&&!document.getElementById(location.hash.slice(1))){
+  const k=decodeURIComponent(location.hash.slice(1)).toLowerCase();
+  const d=items.find(x=>x.querySelector('summary').textContent.toLowerCase().includes(k));
+  if(d){d.open=true;setTimeout(()=>d.scrollIntoView({block:'center'}),100)}
+}
+
+// copy email
+const c=document.getElementById('copy');
+c.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(c.dataset.email);c.textContent='Copied ✓'}catch(e){c.textContent=c.dataset.email}
+  setTimeout(()=>c.textContent='Copy address',2000);
+});
+})();
+</script>
+</body>
 </html>

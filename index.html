@@ -1,100 +1,644 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GigTune Support</title>
-    <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background-color: #f2f2f7;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 40px 20px;
-            text-align: center;
-        }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GigTune – Your setlists. Your chords.</title>
+<meta name="description" content="Plan gigs, build setlists, write songs with chords, transpose in a tap and take the stage with a distraction-free Live Mode. For iPhone and iPad.">
+<meta name="theme-color" content="#EC7F13">
+<meta property="og:title" content="GigTune – Your setlists. Your chords.">
+<meta property="og:description" content="Your songs, chords and setlists in one place. Transpose in a tap and take the stage with Live Mode.">
+<meta property="og:image" content="img/icon.png">
+<link rel="icon" href="img/icon.png">
+<style>
+/* Colours from the app's "gigtune-orange" theme and the icon's yellow → red waveform */
+:root{
+  --orange:#EC7F13; --orange-deep:#C9650A; --yellow:#F6B21A; --red:#E8401C;
+  --cream:#F8F7F6; --card:#fff; --fill:#F1EEEA; --line:#E6E1DB;
+  --espresso:#2D1F18; --ink:#17110D; --ink-2:#231914; --ink-line:#3A2C24;
+  --secondary:#8A8078; --chord-bg:#FDEBD8;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Helvetica Neue",Arial,sans-serif;
+  --bg:var(--orange); --fg:#fff;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--font);background:var(--bg);color:var(--fg);transition:background .6s ease,color .6s ease;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body[data-tone="cream"]{--bg:var(--cream);--fg:var(--ink)}
+body[data-tone="ink"]{--bg:var(--ink);--fg:#F4EEE8}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.eyebrow{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;font-weight:700;opacity:.85}
+h1,h2,h3{font-weight:700;letter-spacing:-.035em;line-height:1.02}
+h1{font-size:clamp(46px,7vw,90px)}
+h2{font-size:clamp(34px,5vw,60px)}
+p.lead{font-size:clamp(17px,2vw,21px);line-height:1.5;opacity:.86;max-width:34em}
 
-        .container {
-            background: #ffffff;
-            padding: 40px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-        }
+#bar{position:fixed;inset:0 auto auto 0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--yellow),var(--orange),var(--red));z-index:50}
 
-        h1 {
-            color: #1c1c1e;
-            margin-top: 0;
-        }
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:40;padding:14px 0;transition:background .4s}
+nav.solid{background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:19px;letter-spacing:-.02em}
+.brand img{width:36px;height:36px;border-radius:9px;background:#fff}
+.navr{display:flex;gap:6px;align-items:center}
+.navlink{font-size:15px;text-decoration:none;padding:10px 12px;border-radius:999px;opacity:.85}
+.navlink:hover{opacity:1}
+.navcta{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:rgba(255,255,255,.22);text-decoration:none;font-size:15px;font-weight:600;transition:background .2s}
+.navcta:hover{background:rgba(255,255,255,.34)}
+body[data-tone="cream"] .navcta{background:var(--ink);color:#fff}
+body[data-tone="ink"] .navcta{background:var(--orange);color:#fff}
 
-        p {
-            color: #666;
-            margin-bottom: 30px;
-        }
+.badge{display:inline-block;transition:transform .2s}
+.badge:hover{transform:translateY(-2px) scale(1.03)}
+.badge img{height:56px;width:auto}
 
-        .links {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-            align-items: center;
-        }
+/* waveform decoration, like the icon */
+.wave{position:absolute;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:clamp(6px,1.1vw,14px);pointer-events:none;height:var(--h,260px)}
+.wave i{display:block;width:clamp(6px,1vw,12px);border-radius:3px;background:rgba(255,255,255,.14);height:calc(var(--v) * 1%);animation:eq 2.4s ease-in-out infinite;animation-delay:calc(var(--d) * -1s);transform-origin:center}
+@keyframes eq{50%{transform:scaleY(.55)}}
 
-        a {
-            display: inline-block;
-            background-color: #007aff;
-            color: white;
-            text-decoration: none;
-            padding: 12px 24px;
-            border-radius: 8px;
-            font-weight: 600;
-            transition: background-color 0.2s;
-        }
+/* phone with bezel (same build as the Solfa page) */
+.phone{--w:300px;width:var(--w);aspect-ratio:1320/2868;position:relative;container-type:inline-size;flex:none;
+  filter:drop-shadow(0 40px 50px rgba(60,25,0,.35)) drop-shadow(0 8px 14px rgba(60,25,0,.25))}
+.phone .body{position:absolute;inset:-3.4cqw;border-radius:17.5cqw;
+  background:linear-gradient(145deg,#4a4a50 0%,#1b1b1d 18%,#0e0e10 50%,#232326 85%,#55555c 100%);padding:2.6cqw}
+.phone .body::before{content:"";position:absolute;inset:.7cqw;border-radius:16.8cqw;border:.5cqw solid #000;pointer-events:none}
+.phone .btn{position:absolute;background:#2b2b2f;width:1cqw;border-radius:1cqw}
+.phone .b1{left:-1cqw;top:22%;height:4.5%}.phone .b2{left:-1cqw;top:30%;height:8%}.phone .b3{left:-1cqw;top:40%;height:8%}
+.phone .b4{right:-1cqw;top:33%;height:12%}
+.phone .screen{position:absolute;inset:0;border-radius:13cqw;overflow:hidden;background:#000;z-index:1}
+.phone .screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .55s ease,transform .8s ease}
+.phone .screen img.on{opacity:1;transform:none}
+.phone .island{position:absolute;z-index:3;top:2.4cqw;left:50%;width:28cqw;height:8.2cqw;margin-left:-14cqw;border-radius:8cqw;background:#000}
+.phone .gloss{position:absolute;inset:0;border-radius:13cqw;z-index:4;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,0) 30%)}
 
-        a:hover {
-            background-color: #0056b3;
-        }
+/* hero */
+.hero{position:relative;min-height:100svh;padding:120px 0 80px;overflow:hidden;display:flex;align-items:center}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center;position:relative;z-index:2}
+.hero .app{display:flex;align-items:center;gap:16px;margin-bottom:28px}
+.hero .app img{width:84px;height:84px;border-radius:19px;background:#fff;box-shadow:0 10px 24px rgba(60,25,0,.3),0 0 0 1.5px rgba(255,255,255,.5)}
+.hero .app b{font-weight:700;font-size:22px;letter-spacing:-.02em;display:block}
+.hero .app span{opacity:.85;font-size:15px}
+.hero h1{margin-bottom:24px}
+.hero .row{display:flex;flex-wrap:wrap;gap:18px 24px;align-items:center;margin-top:34px}
+.hero .note{font-size:14px;opacity:.85}
+.hero .stage{display:flex;justify-content:center;position:relative}
+.hero .phone{--w:min(320px,68vw);transform:rotate(4deg)}
+.floaty{position:absolute;z-index:5;font-size:15px;font-weight:600;background:var(--card);color:var(--ink);border-radius:20px;padding:12px 18px;box-shadow:0 14px 30px rgba(60,25,0,.25);animation:bob 5s ease-in-out infinite}
+.floaty small{display:block;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--secondary);margin-bottom:4px}
+.floaty.f1{left:-6%;top:20%}
+.floaty.f2{right:-4%;bottom:18%;animation-delay:-2.4s;background:var(--espresso);color:#fff}
+.floaty.f2 small{color:rgba(255,255,255,.6)}
+.keyrow{display:flex;gap:6px;align-items:center}
+.ch{display:inline-block;font-family:var(--mono);font-weight:700;color:var(--orange-deep);background:var(--chord-bg);border-radius:6px;padding:1px 6px;transition:transform .25s}
+.ch.flip{transform:translateY(-4px) scale(1.12)}
+@keyframes bob{50%{translate:0 -10px}}
+.scrollhint{position:absolute;bottom:22px;left:50%;translate:-50% 0;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;opacity:.75;z-index:2}
+.scrollhint::after{content:"";display:block;width:1.5px;height:30px;margin:8px auto 0;background:#fff;transform-origin:top;animation:drip 1.8s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
 
-        @media (prefers-color-scheme: dark) {
-            body {
-                background-color: #000000;
-                color: #e5e5ea;
-            }
+/* story */
+.story{position:relative}
+.story .wrap{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:60px}
+.story .sticky{position:sticky;top:0;height:100svh;display:flex;align-items:center;justify-content:center;order:2}
+.story .sticky .phone{--w:min(330px,calc((100svh - 120px)*.4601))}
+.steps{order:1}
+.step{min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:18px;opacity:.25;transition:opacity .5s,transform .5s;transform:translateX(-14px)}
+.step.active{opacity:1;transform:none}
+.step .num{font-size:84px;font-weight:700;letter-spacing:-.05em;line-height:1;color:var(--orange)}
+.step .eyebrow{color:var(--secondary)}
+.step .mini{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chips span{font-size:14px;padding:8px 14px;border-radius:999px;background:var(--card);box-shadow:0 1px 0 rgba(0,0,0,.04)}
 
-            .container {
-                background: #1c1c1e;
-                box-shadow: none;
-            }
+/* demo: the song reader */
+.demo{padding:140px 0;position:relative;overflow:hidden}
+.demo .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:60px;align-items:center}
+.demo h2{margin:14px 0 18px}
+.demo .hints{list-style:none;padding:0;margin-top:28px;display:grid;gap:12px;font-size:16px;line-height:1.4;opacity:.9}
+.demo .hints li{display:flex;gap:12px;align-items:flex-start}
+.demo .hints b{flex:none;min-width:28px;height:28px;padding:0 8px;border-radius:9px;display:grid;place-items:center;background:var(--ink-2);border:1.5px solid var(--ink-line);font-size:13px;font-family:var(--mono)}
+.demo .hints code{font-family:var(--mono);font-size:.9em;color:#FFA94D}
+.demo .small{margin-top:22px;font-size:13px;opacity:.55}
 
-            h1 {
-                color: #ffffff;
-            }
+.reader{--size:17px;position:relative;max-width:470px;width:100%;margin-inline:auto;background:var(--cream);color:var(--ink);border-radius:36px;overflow:hidden;
+  box-shadow:0 40px 80px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.06);transition:background .4s,color .4s}
+.r-top{display:flex;align-items:center;gap:10px;padding:20px 22px 10px}
+.r-title{flex:1;min-width:0}
+.r-title b{display:block;font-size:22px;letter-spacing:-.02em}
+.r-title span.by{font-size:14px;color:#94A3B8}
+.tabs{display:flex;background:var(--fill);border-radius:12px;padding:3px}
+.tabs button{padding:7px 12px;border-radius:9px;font-size:13px;font-weight:600;color:var(--secondary)}
+.tabs button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.sizes{display:flex;align-items:center;gap:2px;background:var(--fill);border-radius:12px;padding:3px 4px;margin:0 22px 0 auto;width:max-content}
+.sizes button{width:30px;height:28px;border-radius:8px;font-weight:700;color:var(--secondary)}
+.sizes button:last-child{font-size:17px}
+.sizes button:first-child{font-size:12px}
+.sizes span{min-width:26px;text-align:center;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.r-body{position:relative;height:360px;margin-top:8px}
+.sheet{position:absolute;inset:0;overflow:auto;padding:6px 22px 22px;font-family:var(--mono);font-size:var(--size);line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;transition:font-size .2s}
+.sheet .c{color:var(--orange);font-weight:700;background:var(--chord-bg);border-radius:4px;padding:0 2px;transition:background .3s,color .3s}
+.sheet .c.bump{animation:bump .35s ease}
+@keyframes bump{40%{background:var(--orange);color:#fff}}
+.editor{position:absolute;inset:0;width:100%;height:100%;resize:none;border:0;outline:none;padding:6px 22px 22px;font-family:var(--mono);font-size:15px;line-height:1.6;background:#fff;color:var(--ink)}
+.editor[hidden],.sheet[hidden]{display:none}
+.r-ctrl{padding:14px 22px 20px;border-top:1px solid var(--line);display:grid;gap:12px;transition:border-color .4s}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--fill);border-radius:12px;padding:3px}
+.seg button{padding:8px;border-radius:9px;font-size:13px;font-weight:600;color:var(--secondary)}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.tr{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tr label{font-weight:600;font-size:15px}
+.tr .meta{font-size:12px;color:var(--secondary);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.stepper{display:flex;align-items:center;background:#fff;border-radius:14px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.stepper button{width:42px;height:40px;font-size:22px;font-weight:500;color:var(--orange)}
+.stepper output{min-width:40px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+.live{display:flex;align-items:center;justify-content:center;gap:8px;height:46px;border-radius:14px;background:var(--orange);color:#fff;font-weight:700;font-size:15px;transition:transform .15s,background .3s}
+.live:active{transform:scale(.98)}
+/* Live Mode: big, high contrast, nothing else */
+.reader.is-live{background:#0B0806;color:#fff;--size:22px}
+.reader.is-live .r-title span.by{color:#8A8078}
+.reader.is-live .sheet .c{background:transparent;color:#FFA94D}
+.reader.is-live .tabs,.reader.is-live .sizes-wrap{display:none}
+.reader.is-live .r-ctrl{border-color:#2A211B}
+.reader.is-live .seg{background:#211913}.reader.is-live .seg button[aria-pressed="true"]{background:#3A2C24;color:#fff}
+.reader.is-live .stepper{background:#211913}
+.reader.is-live .live{background:#3A2C24}
+.reader .livebadge{display:none;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#FFA94D}
+.reader.is-live .livebadge{display:inline-flex}
+.livebadge i{width:8px;height:8px;border-radius:50%;background:var(--red);animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.3}}
 
-            p {
-                color: #8e8e93;
-            }
+/* features */
+.features{padding:140px 0}
+.features header{max-width:760px;margin-bottom:56px}
+.features header h2{margin:14px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:12px}
+.tile{background:var(--card);color:var(--ink);border-radius:28px;padding:28px;grid-column:span 4;display:flex;flex-direction:column;gap:10px;min-height:240px;
+  opacity:0;transform:translateY(34px);transition:opacity .7s ease,transform .7s ease,box-shadow .3s}
+.tile.in{opacity:1;transform:none}
+.tile:hover{box-shadow:0 18px 40px rgba(23,17,13,.1)}
+.tile.wide{grid-column:span 8}
+.tile.dark{background:var(--espresso);color:#F4EEE8}
+.tile.orange{background:var(--orange);color:#fff}
+.tile .eyebrow{color:var(--secondary)} .tile.dark .eyebrow,.tile.orange .eyebrow{color:inherit}
+.tile h3{font-size:26px;letter-spacing:-.02em;line-height:1.1}
+.tile p{font-size:16px;line-height:1.45;opacity:.78}
+.tile .big{font-size:68px;font-weight:700;letter-spacing:-.05em;line-height:1;margin-top:auto}
+.tile code{font-family:var(--mono);font-size:.92em;background:var(--fill);padding:1px 6px;border-radius:6px}
 
-            a {
-                background-color: #0a84ff;
-            }
+/* draggable setlist */
+.setlist{list-style:none;padding:0;margin-top:auto;display:grid;gap:8px;touch-action:none;user-select:none;-webkit-user-select:none}
+.setlist li{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:16px;background:var(--fill);cursor:grab;transition:box-shadow .2s,background .2s}
+.setlist li .n{font-family:var(--mono);font-size:13px;color:var(--secondary);width:20px}
+.setlist li b{display:block;font-weight:600;font-size:16px;color:#3B4656}
+.setlist li small{display:block;font-size:13px;color:#94A3B8}
+.setlist li .grip{margin-left:auto;width:18px;height:12px;flex:none;background:linear-gradient(currentColor 0 0) 0 0/100% 2px no-repeat,linear-gradient(currentColor 0 0) 0 5px/100% 2px no-repeat,linear-gradient(currentColor 0 0) 0 10px/100% 2px no-repeat;color:#B9B0A6}
+.setlist li.drag{background:#fff;box-shadow:0 14px 30px rgba(23,17,13,.16);z-index:2;position:relative;cursor:grabbing}
+.dragnote{font-size:13px;color:var(--secondary)}
+.chordmap{margin-top:auto;font-family:var(--mono);font-size:15px;line-height:1.9;background:var(--fill);border-radius:16px;padding:14px 16px;color:#3B4656}
+.chordmap .raw{color:var(--secondary)}
+.chordmap .c{color:var(--orange);font-weight:700;background:var(--chord-bg);border-radius:4px;padding:0 3px}
+.notation{margin-top:auto;display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;font-family:var(--mono);font-weight:700}
+.notation div{background:rgba(255,255,255,.18);border-radius:12px;padding:8px 2px;font-size:15px;line-height:1.3}
+.notation small{display:block;font-size:12px;opacity:.75;font-weight:600}
+.syncrow{margin-top:auto;display:flex;align-items:center;gap:12px}
+.syncrow .dev{flex:none;width:46px;height:72px;border-radius:10px;border:3px solid currentColor;opacity:.9}
+.syncrow .dev.ipad{width:66px;height:86px}
+.syncrow .line{flex:1;height:3px;border-radius:2px;background:repeating-linear-gradient(90deg,currentColor 0 8px,transparent 8px 14px);background-size:28px 3px;animation:flow 1s linear infinite;opacity:.6}
+@keyframes flow{to{background-position:28px 0}}
 
-            a:hover {
-                background-color: #006ee6;
-            }
-        }
-    </style>
+/* plans */
+.plans{padding:140px 0;text-align:center}
+.plans h2{margin:14px auto 18px;max-width:14em}
+.plans p.lead{margin-inline:auto}
+.plancards{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:760px;margin:52px auto 0;text-align:left}
+.plan{border-radius:28px;padding:32px;background:var(--ink-2);border:1.5px solid var(--ink-line)}
+.plan.pro{background:var(--orange);border-color:var(--orange)}
+.plan h3{font-size:30px;margin:8px 0 18px}
+.plan ul{list-style:none;padding:0;display:grid;gap:12px;font-size:16px;line-height:1.35}
+.plan li{padding-left:22px;position:relative}
+.plan li::before{content:"";position:absolute;left:0;top:.5em;width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.7}
+
+/* cta */
+.cta{position:relative;padding:150px 0 110px;text-align:center;overflow:hidden;background:var(--orange);color:#fff}
+.cta .wave{top:50%;translate:0 -50%;--h:320px}
+.cta .wrap{position:relative;z-index:2}
+.cta img.icon{width:128px;height:128px;border-radius:29px;margin:0 auto 32px;background:#fff;box-shadow:0 18px 40px rgba(60,25,0,.35),0 0 0 2px rgba(255,255,255,.5)}
+.cta h2{margin-bottom:18px}
+.cta .badge{margin-top:34px}
+.cta .badge img{height:64px}
+footer{background:var(--orange);color:rgba(255,255,255,.85);padding:0 0 40px;text-align:center;font-size:14px}
+footer a{margin:0 10px}
+
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .navlink{display:none}
+  .hero{padding-top:100px}
+  .hero .wrap{grid-template-columns:minmax(0,1fr);text-align:center}
+  .hero .app,.hero .row{justify-content:center}
+  .hero p.lead{margin-inline:auto}
+  .hero .stage{margin-top:20px}
+  .hero .phone{--w:min(270px,64vw)}
+  .floaty{font-size:14px;padding:10px 14px}
+  .floaty.f1{left:0;top:8%}.floaty.f2{right:0;bottom:8%}
+  .story .wrap{grid-template-columns:minmax(0,1fr)}
+  .story .sticky{display:none}
+  .step{min-height:auto;padding:70px 0;opacity:1;transform:none;align-items:center;text-align:center}
+  .step p.lead{margin-inline:auto}
+  .step .mini.phone{display:block;--w:min(260px,64vw);margin:20px 0 4px}
+  .step .num{font-size:56px}
+  .chips{justify-content:center}
+  .demo .wrap{grid-template-columns:minmax(0,1fr)}
+  .demo{padding:90px 0}
+  .r-body{height:320px}
+  .tile,.tile.wide{grid-column:span 12}
+  .plancards{grid-template-columns:1fr}
+  .features,.plans{padding:90px 0}
+}
+@media (max-width:420px){
+  .r-top{padding:18px 16px 8px}.sheet,.editor{padding-inline:16px}.r-ctrl{padding:12px 16px 16px}.sizes{margin-right:16px}
+  .tabs button{padding:7px 9px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .rv,.tile{opacity:1;transform:none}
+}
+</style>
 </head>
+<body data-tone="orange">
+<div id="bar"></div>
 
-<body>
-    <div class="container">
-        <h1>GigTune Support</h1>
-        <p>Welcome to the official support page for the GigTune iOS application.</p>
+<nav id="nav"><div class="wrap">
+  <a class="brand" href="#top"><img src="img/icon.png" alt="">GigTune</a>
+  <div class="navr">
+    <a class="navlink" href="#try">Try it</a>
+    <a class="navlink" href="support.html">Support</a>
+    <a class="navcta" href="#get">Get the app</a>
+  </div>
+</div></nav>
 
-        <div class="links">
-            <a href="./privacy-policy.html">Privacy Policy</a>
-        </div>
+<!-- HERO -->
+<header class="hero" id="top" data-tone="orange">
+  <div class="wave" id="heroWave" style="top:50%;translate:0 -50%;--h:70%" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <div class="app rv"><img src="img/icon.png" alt="GigTune app icon"><div><b>GigTune</b><span>Setlists, chords &amp; Live Mode</span></div></div>
+      <h1 class="rv">Your setlists.<br>Your chords.</h1>
+      <p class="lead rv">Songs, chords and setlists in one place. Transpose in a tap and take the stage with a distraction-free Live Mode. No more binders, no more loose sheets.</p>
+      <div class="row rv">
+        <a class="badge" id="get" href="https://apps.apple.com/app/id6759410680" aria-label="Download on the App Store"><img src="img/appstore-badge.svg" alt="Download on the App Store"></a>
+        <span class="note">iPhone &amp; iPad · Works offline</span>
+      </div>
     </div>
-</body>
+    <div class="stage rv" aria-hidden="true">
+      <div class="floaty f1"><small>Transpose <span id="heroSemi">+0</span></small><span class="keyrow" id="heroChords"></span></div>
+      <div class="phone" id="heroPhone">
+        <span class="btn b1"></span><span class="btn b2"></span><span class="btn b3"></span><span class="btn b4"></span>
+        <div class="body"></div>
+        <div class="screen"><img class="on" src="img/s04.jpg" alt=""></div>
+        <div class="island"></div><div class="gloss"></div>
+      </div>
+      <div class="floaty f2"><small>Next gig</small>Skyline Rooftop · 3 songs</div>
+    </div>
+  </div>
+  <div class="scrollhint">Scroll</div>
+</header>
 
+<!-- STORY -->
+<section class="story" id="story" data-tone="cream">
+  <div class="wrap">
+    <div class="steps">
+      <article class="step" data-i="0">
+        <div class="num">01</div>
+        <span class="eyebrow">Gigs</span>
+        <h2>Every show,<br>organized.</h2>
+        <p class="lead">Create a gig with a date and a venue. Upcoming shows are marked, and past ones stay in your archive so you always know what you played where.</p>
+        <div class="chips"><span>Dates &amp; venues</span><span>Upcoming badge</span><span>Search</span></div>
+        <div class="mini phone"><div class="body"></div><div class="screen"><img class="on" src="img/s01.jpg" alt=""></div><div class="island"></div></div>
+      </article>
+      <article class="step" data-i="1">
+        <div class="num">02</div>
+        <span class="eyebrow">Setlists</span>
+        <h2>Build the set,<br>then reorder it.</h2>
+        <p class="lead">Add songs to each gig and drag them into the order you'll play. Share the setlist with your band in a tap.</p>
+        <div class="mini phone"><div class="body"></div><div class="screen"><img class="on" src="img/s02.jpg" alt=""></div><div class="island"></div></div>
+      </article>
+      <article class="step" data-i="2">
+        <div class="num">03</div>
+        <span class="eyebrow">Song editor</span>
+        <h2>Write lyrics<br>and chords.</h2>
+        <p class="lead">Type chords in brackets, like <b>[Am]</b>, right where they fall in the lyrics. GigTune detects them, highlights them and counts them for you.</p>
+        <div class="chips"><span>[C] [G] [Am] [F]</span><span>Text size</span><span>Chord count</span></div>
+        <div class="mini phone"><div class="body"></div><div class="screen"><img class="on" src="img/s03.jpg" alt=""></div><div class="island"></div></div>
+      </article>
+      <article class="step" data-i="3">
+        <div class="num">04</div>
+        <span class="eyebrow">Live Mode</span>
+        <h2>Stage ready,<br>nothing else.</h2>
+        <p class="lead">Large, high-contrast text and the screen stays awake. Change the key or switch between C D E and Do Re Mi without leaving the song.</p>
+        <div class="chips"><span>Transpose on the fly</span><span>C D E · Do Re Mi</span><span>No popups</span></div>
+        <div class="mini phone"><div class="body"></div><div class="screen"><img class="on" src="img/s04.jpg" alt=""></div><div class="island"></div></div>
+      </article>
+      <article class="step" data-i="4">
+        <div class="num">05</div>
+        <span class="eyebrow">Library</span>
+        <h2>Your whole<br>repertoire.</h2>
+        <p class="lead">All your songs in one searchable list, synced across your iPhone and iPad through your own iCloud. Import playlists from Apple Music to get started fast.</p>
+        <div class="mini phone"><div class="body"></div><div class="screen"><img class="on" src="img/s05.jpg" alt=""></div><div class="island"></div></div>
+      </article>
+    </div>
+    <div class="sticky">
+      <div class="phone" id="storyPhone">
+        <span class="btn b1"></span><span class="btn b2"></span><span class="btn b3"></span><span class="btn b4"></span>
+        <div class="body"></div>
+        <div class="screen">
+          <img class="on" src="img/s01.jpg" alt="Gigs list with an upcoming show" data-i="0">
+          <img src="img/s02.jpg" alt="A gig with its setlist" data-i="1">
+          <img src="img/s03.jpg" alt="Song editor with chords in brackets" data-i="2">
+          <img src="img/s04.jpg" alt="Live Mode with transpose controls" data-i="3">
+          <img src="img/s05.jpg" alt="All songs library" data-i="4">
+        </div>
+        <div class="island"></div><div class="gloss"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRY THE READER -->
+<section class="demo" id="try" data-tone="ink">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow rv">Try it here</span>
+      <h2 class="rv">Change the key.<br>Right now.</h2>
+      <p class="lead rv">Same chord logic as the app. Transpose, switch notation, or edit the song and add your own chords.</p>
+      <ul class="hints rv">
+        <li><b>±</b><span>Transpose by semitones. Flats stay flats, sharps stay sharps.</span></li>
+        <li><b>Do</b><span>Switch between C D E and Do Re Mi.</span></li>
+        <li><b>[Am]</b><span>In <i>Edit</i>, write any chord in brackets: <code>[F#m7]</code>, <code>[Bb/D]</code>, <code>[Sol7]</code>.</span></li>
+      </ul>
+      <p class="small rv">On a keyboard: ← → to transpose, L for Live Mode.</p>
+    </div>
+    <div class="reader rv" id="reader">
+      <div class="r-top">
+        <div class="r-title"><span class="livebadge"><i></i>Live</span><b>Tropical Breeze</b><span class="by">Island Soul</span></div>
+        <div class="tabs" role="group" aria-label="View">
+          <button type="button" id="tRead" aria-pressed="true">Read</button>
+          <button type="button" id="tEdit" aria-pressed="false">Edit</button>
+        </div>
+      </div>
+      <div class="sizes-wrap"><div class="sizes" role="group" aria-label="Text size"><button type="button" id="szDown" aria-label="Smaller text">A</button><span id="szVal">17</span><button type="button" id="szUp" aria-label="Larger text">A</button></div></div>
+      <div class="r-body">
+        <div class="sheet" id="sheet"></div>
+        <textarea class="editor" id="editor" hidden spellcheck="false" aria-label="Song text with chords in brackets"></textarea>
+      </div>
+      <div class="r-ctrl">
+        <div class="seg" role="group" aria-label="Notation">
+          <button type="button" id="nAm" aria-pressed="true">C, D, E</button>
+          <button type="button" id="nEu" aria-pressed="false">Do, Re, Mi</button>
+        </div>
+        <div class="tr">
+          <div><label>Transpose</label><div class="meta" id="chordCount">0 chords</div></div>
+          <div class="stepper"><button type="button" id="trDown" aria-label="Transpose down">−</button><output id="trVal" aria-live="polite">0</output><button type="button" id="trUp" aria-label="Transpose up">+</button></div>
+        </div>
+        <button class="live" id="liveBtn" type="button">🎤 Enter Live Mode</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" data-tone="cream">
+  <div class="wrap">
+    <header class="rv">
+      <span class="eyebrow">Made for the stage</span>
+      <h2>Built by a musician,<br>for musicians.</h2>
+      <p class="lead">Everything you need from rehearsal to encore, and nothing you don't.</p>
+    </header>
+    <div class="grid">
+      <div class="tile wide">
+        <span class="eyebrow">Setlists</span>
+        <h3>Drag it into shape</h3>
+        <p class="dragnote">Go on, drag a song. That's how reordering feels in the app.</p>
+        <ol class="setlist" id="setlist">
+          <li><span class="n">01</span><span><b>Tropical Breeze</b><small>Island Soul</small></span><span class="grip"></span></li>
+          <li><span class="n">02</span><span><b>Rustic Roads</b><small>The Oak Brothers</small></span><span class="grip"></span></li>
+          <li><span class="n">03</span><span><b>Power Surge</b><small>Voltage</small></span><span class="grip"></span></li>
+          <li><span class="n">04</span><span><b>Velvet Vibes</b><small>Midnight Trio</small></span><span class="grip"></span></li>
+        </ol>
+      </div>
+      <div class="tile orange">
+        <span class="eyebrow">Notation</span>
+        <h3>C D E or Do Re Mi</h3>
+        <p>American or European names, one tap apart.</p>
+        <div class="notation"><div>C<small>Do</small></div><div>D<small>Re</small></div><div>E<small>Mi</small></div><div>F<small>Fa</small></div><div>G<small>Sol</small></div><div>A<small>La</small></div><div>B<small>Si</small></div></div>
+      </div>
+      <div class="tile">
+        <span class="eyebrow">Smart chords</span>
+        <h3>Brackets in, chords out</h3>
+        <div class="chordmap"><span class="raw">[Am] Put your [F] worries</span><br><span class="c">Am</span> Put your <span class="c">F</span> worries</div>
+      </div>
+      <div class="tile dark">
+        <span class="eyebrow">iCloud sync</span>
+        <h3>iPhone and iPad, in sync</h3>
+        <p>Through your own private iCloud. We have no servers.</p>
+        <div class="syncrow" aria-hidden="true"><span class="dev"></span><span class="line"></span><span class="dev ipad"></span></div>
+      </div>
+      <div class="tile">
+        <span class="eyebrow">Apple Music</span>
+        <h3>Import a playlist</h3>
+        <p>Turn an Apple Music playlist into your next gig's setlist in a few taps.</p>
+      </div>
+      <div class="tile">
+        <span class="eyebrow">Backups</span>
+        <h3>Your data, in a file</h3>
+        <p>Export everything to a <code>.gtune</code> file and import it back whenever you like.</p>
+      </div>
+      <div class="tile wide">
+        <span class="eyebrow">Design</span>
+        <h3>Dark Mode, themes and VoiceOver</h3>
+        <p>A fast, modern interface with full Dark Mode, accent colours to match your style, and VoiceOver support.</p>
+      </div>
+      <div class="tile dark">
+        <span class="eyebrow">Offline</span>
+        <h3>No account. No network.</h3>
+        <div class="big">0</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANS -->
+<section class="plans" data-tone="ink">
+  <div class="wrap">
+    <span class="eyebrow rv">Free to start</span>
+    <h2 class="rv">Try it on your next gig.</h2>
+    <p class="lead rv">Start free. When your repertoire grows, unlock GigTune Pro once and keep it forever.</p>
+    <div class="plancards rv">
+      <div class="plan">
+        <span class="eyebrow">Free</span><h3>GigTune</h3>
+        <ul><li>Up to 3 songs and 1 gig</li><li>Chord editor and transpose</li><li>C D E and Do Re Mi</li><li>Live Mode</li></ul>
+      </div>
+      <div class="plan pro">
+        <span class="eyebrow">GigTune Pro</span><h3>Unlimited</h3>
+        <ul><li>Unlimited songs</li><li>Unlimited gigs</li><li>Theme customization</li><li>One-time purchase</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" data-tone="orange">
+  <div class="wave" id="ctaWave" aria-hidden="true"></div>
+  <div class="wrap">
+    <img class="icon rv" src="img/icon.png" alt="GigTune app icon">
+    <h2 class="rv">Own the stage.</h2>
+    <p class="lead rv" style="margin-inline:auto">Download GigTune and put your next setlist together tonight.</p>
+    <a class="badge rv" href="https://apps.apple.com/app/id6759410680" aria-label="Download on the App Store"><img src="img/appstore-badge.svg" alt="Download on the App Store"></a>
+  </div>
+</section>
+<footer data-tone="orange">
+  <a href="support.html">Support</a>·<a href="privacy-policy.html">Privacy</a>
+  <p style="margin-top:14px;font-size:12px;opacity:.8">© 2026 GigTune · App Store is a service mark of Apple Inc.</p>
+</footer>
+
+<script>
+(()=>{
+const $=(s,c=document)=>[...c.querySelectorAll(s)];
+const $1=s=>document.querySelector(s);
+const body=document.body, nav=$1('#nav'), bar=$1('#bar');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- Chord logic, ported from Domain/Music/ChordTransposer.swift ---------- */
+const SHARP=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+const FLAT=["C","Db","D","Eb","E","F","Gb","G","Ab","A","Bb","B"];
+const SOL_SHARP=["Do","Do#","Re","Re#","Mi","Fa","Fa#","Sol","Sol#","La","La#","Si"];
+const SOL_FLAT=["Do","Reb","Re","Mib","Mi","Fa","Solb","Sol","Lab","La","Sib","Si"];
+// longest first so Sol# wins over Sol and Db over D; ties alphabetical, like the Swift version
+const ROOTS=[...new Set([...SHARP,...FLAT,...SOL_SHARP,...SOL_FLAT])].sort((a,b)=>a.length!==b.length?b.length-a.length:(a<b?-1:a>b?1:0));
+function parseRoot(ch){for(const r of ROOTS)if(ch.startsWith(r))return [r,ch.slice(r.length)];return null}
+function pitchClass(r){for(const s of [SHARP,FLAT,SOL_SHARP,SOL_FLAT]){const i=s.indexOf(r);if(i>=0)return i}return null}
+// target: null keeps the chord's own notation, 'american' or 'european' forces it
+function transposeChord(ch,semi,target){
+  const p=parseRoot(ch); if(!p)return null; const [root,quality]=p; const idx=pitchClass(root); if(idx===null)return null;
+  const useSol=target?target==='european':(SOL_SHARP.includes(root)||SOL_FLAT.includes(root));
+  const flat=root.includes('b')||root.includes('♭');
+  const scale=useSol?(flat?SOL_FLAT:SOL_SHARP):(flat?FLAT:SHARP);
+  return scale[(((idx+semi)%12)+12)%12]+quality;
+}
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+
+/* ---------- reveal ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+$('.rv,.tile').forEach((el,i)=>{el.style.transitionDelay=(el.classList.contains('tile')?(i%3)*80:0)+'ms';io.observe(el)});
+
+/* ---------- waveform bars (the icon's shape) ---------- */
+function wave(el,n){
+  const h=[18,30,44,60,74,88,100,86,70,52,36,46,64,82,96,80,60,42,28,18];
+  for(let i=0;i<n;i++){const b=document.createElement('i');b.style.setProperty('--v',h[Math.floor(i/n*h.length)]);b.style.setProperty('--d',(i*0.13).toFixed(2));el.appendChild(b)}
+}
+wave($1('#heroWave'),innerWidth<700?22:40); wave($1('#ctaWave'),innerWidth<700?20:36);
+
+/* ---------- hero: the floating chord row transposes itself ---------- */
+const hc=$1('#heroChords'), hs=$1('#heroSemi'), base=['C','G','Am','F']; let hsemi=0;
+function drawHero(){hc.innerHTML=base.map(c=>'<span class="ch">'+transposeChord(c,hsemi,'american')+'</span>').join('');hs.textContent=(hsemi>0?'+':'')+hsemi}
+drawHero();
+if(!reduce)setInterval(()=>{hsemi=hsemi>=4?0:hsemi+2;drawHero();$('.ch',hc).forEach((c,i)=>setTimeout(()=>{c.classList.add('flip');setTimeout(()=>c.classList.remove('flip'),250)},i*70))},2400);
+
+/* ---------- story: active step swaps the screen in the sticky phone ---------- */
+const imgs=$('#storyPhone .screen img'), steps=$('.step');
+const so=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){steps.forEach(s=>s.classList.toggle('active',s===e.target));const i=+e.target.dataset.i;imgs.forEach(im=>im.classList.toggle('on',+im.dataset.i===i))}
+}),{rootMargin:'-45% 0px -45% 0px'});
+steps.forEach(s=>so.observe(s));
+
+/* ---------- background tone + scroll effects ---------- */
+const tones=$('[data-tone]').filter(el=>el!==body);
+function tone(){const mid=innerHeight*.5;let t='orange';for(const el of tones){const r=el.getBoundingClientRect();if(r.top<=mid&&r.bottom>mid){t=el.dataset.tone;break}}if(body.dataset.tone!==t)body.dataset.tone=t}
+const hero=$1('#heroPhone'); let tick=false;
+function onScroll(){
+  const y=scrollY,max=document.documentElement.scrollHeight-innerHeight;
+  bar.style.transform='scaleX('+(max>0?y/max:0)+')';
+  nav.classList.toggle('solid',y>40);
+  if(y<innerHeight*1.2)hero.style.transform='rotate('+(4-Math.min(y/innerHeight,1)*4)+'deg) translateY('+(-y*.12)+'px)';
+  tone(); tick=false;
+}
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
+addEventListener('resize',onScroll); onScroll();
+$('a[href="#top"],a[href="#get"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,left:0,behavior:'smooth'});history.replaceState(null,'',location.pathname+location.search)}));
+
+/* ---------- demo: the song reader ---------- */
+const SONG=`[C] [G] [Am] [F]
+
+[C] Wake up with the [G] morning tide
+[Am] Put your [F] worries all aside
+[C] Hear the [G] palm trees [Am] whisper [F] low
+
+[C] Coconut water and a [G] sunny day
+[Am] Watching the [F] dolphins at play
+[C] Rhythm of the [G] ocean [Am] flow [F]`;
+const R={el:$1('#reader'),sheet:$1('#sheet'),ed:$1('#editor'),tRead:$1('#tRead'),tEdit:$1('#tEdit'),nAm:$1('#nAm'),nEu:$1('#nEu'),
+  up:$1('#trUp'),down:$1('#trDown'),val:$1('#trVal'),count:$1('#chordCount'),live:$1('#liveBtn'),szUp:$1('#szUp'),szDown:$1('#szDown'),szVal:$1('#szVal')};
+let semi=0, notation='american', size=17, live=false;
+R.ed.value=SONG;
+function render(bump){
+  let n=0;
+  R.sheet.innerHTML=esc(R.ed.value).replace(/\[([^\]]+)\]/g,(m,ch)=>{
+    const t=transposeChord(ch,semi,notation); if(t===null)return m; n++;
+    return '<span class="c'+(bump?' bump':'')+'">['+t+']</span>';
+  });
+  R.val.textContent=(semi>0?'+':'')+semi;
+  R.count.textContent=n+(n===1?' chord':' chords');
+}
+function setSemi(d){semi=Math.max(-11,Math.min(11,semi+d));render(true)}
+function setNotation(n){notation=n;R.nAm.setAttribute('aria-pressed',n==='american');R.nEu.setAttribute('aria-pressed',n==='european');render(true)}
+function setView(edit){R.ed.hidden=!edit;R.sheet.hidden=edit;R.tEdit.setAttribute('aria-pressed',edit);R.tRead.setAttribute('aria-pressed',!edit);if(edit)R.ed.focus();else render()}
+function setSize(d){size=Math.max(12,Math.min(26,size+d));R.szVal.textContent=size;if(!live)R.el.style.setProperty('--size',size+'px')}
+function setLive(on){
+  live=on; R.el.classList.toggle('is-live',on);
+  if(on){setView(false);R.el.style.removeProperty('--size')}else R.el.style.setProperty('--size',size+'px');
+  R.live.textContent=on?'Exit Live Mode':'🎤 Enter Live Mode';
+}
+R.up.onclick=()=>setSemi(1); R.down.onclick=()=>setSemi(-1);
+R.nAm.onclick=()=>setNotation('american'); R.nEu.onclick=()=>setNotation('european');
+R.tRead.onclick=()=>setView(false); R.tEdit.onclick=()=>{if(live)setLive(false);setView(true)};
+R.szUp.onclick=()=>setSize(1); R.szDown.onclick=()=>setSize(-1);
+R.live.onclick=()=>setLive(!live);
+R.ed.addEventListener('input',()=>render());
+addEventListener('keydown',e=>{
+  if(e.target.matches('input,textarea')||e.metaKey||e.ctrlKey||e.altKey)return;
+  const r=R.el.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight)return;
+  if(e.key==='ArrowRight'||e.key==='+'){setSemi(1);e.preventDefault()}
+  else if(e.key==='ArrowLeft'||e.key==='-'){setSemi(-1);e.preventDefault()}
+  else if(e.key==='l'||e.key==='L')setLive(!live);
+});
+setSize(0); render();
+
+/* ---------- draggable setlist ---------- */
+const list=$1('#setlist');
+function renumber(){$('li',list).forEach((li,i)=>li.querySelector('.n').textContent=String(i+1).padStart(2,'0'))}
+let drag=null;
+list.addEventListener('pointerdown',e=>{
+  const li=e.target.closest('li'); if(!li)return;
+  li.setPointerCapture(e.pointerId);
+  drag={li,startY:e.clientY}; li.classList.add('drag');
+});
+list.addEventListener('pointermove',e=>{
+  if(!drag)return;
+  const {li}=drag; let dy=e.clientY-drag.startY;
+  const prev=li.previousElementSibling, next=li.nextElementSibling, h=li.offsetHeight+8;
+  if(next&&dy>h/2){list.insertBefore(next,li);drag.startY+=h;dy-=h;renumber()}
+  else if(prev&&dy<-h/2){list.insertBefore(li,prev);drag.startY-=h;dy+=h;renumber()}
+  li.style.transform='translateY('+dy+'px) scale(1.02)';
+});
+function drop(){if(!drag)return;drag.li.classList.remove('drag');drag.li.style.transform='';drag=null}
+list.addEventListener('pointerup',drop); list.addEventListener('pointercancel',drop);
+})();
+</script>
+</body>
 </html>

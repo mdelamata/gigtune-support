@@ -1,214 +1,168 @@
-<!DOCTYPE html>
-<html lang="es">
-
+<!doctype html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Política de Privacidad - GigTune</title>
-    <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background-color: #f2f2f7;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 20px;
-        }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GigTune Privacy Policy</title>
+<meta name="description" content="GigTune is serverless and works locally on your device. No tracking, no analytics, no ads.">
+<meta name="theme-color" content="#EC7F13">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="pages.css">
+<style>
+.date{display:inline-flex;align-items:center;gap:8px;margin-top:6px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.2);font-size:14px}
 
-        h1,
-        h2 {
-            color: #1c1c1e;
-        }
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:-56px;position:relative;z-index:3}
+.sum div{background:#fff;border-radius:24px;padding:22px;box-shadow:0 14px 34px rgba(23,17,13,.08);font-size:16px;line-height:1.45;color:var(--body)}
+.sum b{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
+.sum i{display:grid;place-items:center;width:40px;height:40px;border-radius:14px;font-style:normal;font-size:19px;margin-bottom:14px}
 
-        .header-title {
-            text-align: center;
-            margin-bottom: 30px;
-            border-bottom: 2px solid #e5e5ea;
-            padding-bottom: 20px;
-        }
+.layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:40px;margin-top:56px;align-items:start}
+.toc{position:sticky;top:96px}
+.toc .eyebrow{color:var(--secondary);display:block;margin:0 0 12px 12px}
+.toc ol{list-style:none;padding:0;display:grid;gap:2px}
+.toc a{display:flex;gap:10px;align-items:center;padding:8px 12px;border-radius:14px;text-decoration:none;color:var(--secondary);font-size:15px;transition:background .2s,color .2s}
+.toc a span{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:600;background:var(--fill);transition:background .2s,color .2s}
+.toc a:hover{color:var(--ink)}
+.toc a.on{background:#fff;color:var(--ink);box-shadow:0 6px 16px rgba(23,17,13,.06)}
+.toc a.on span{background:var(--orange);color:#fff}
 
-        .header-title h1 {
-            font-size: 2.5em;
-            margin: 0;
-            border: none;
-            padding: 0;
-            color: #007aff;
-        }
+.doc{background:#fff;border-radius:32px;padding:44px}
+.doc .intro{font-size:18px;line-height:1.65;color:var(--body);padding-bottom:28px;border-bottom:2px solid var(--fill)}
+.doc section{padding-top:36px;scroll-margin-top:90px}
+.doc h2{display:flex;align-items:center;gap:12px;font-size:24px;font-weight:700;letter-spacing:-.02em;margin-bottom:14px}
+.doc h2 span{flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-size:15px;background:var(--orange-soft);color:var(--orange-deep)}
+.doc p{color:var(--body);font-size:16px;line-height:1.7}
+.doc strong{color:var(--ink);font-weight:600}
+.doc a{font-weight:600;text-decoration:none}
+.doc a:hover{text-decoration:underline}
 
-        .header-title .subtitle {
-            font-size: 1.2em;
-            color: #666;
-            margin-top: 5px;
-        }
+.totop{position:fixed;right:20px;bottom:20px;z-index:30;width:48px;height:48px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:20px;cursor:pointer;box-shadow:0 10px 24px rgba(23,17,13,.25);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .3s,transform .3s}
+.totop.on{opacity:1;transform:none;pointer-events:auto}
 
-        .last-updated {
-            color: #8e8e93;
-            font-style: italic;
-            text-align: center;
-            font-size: 0.9em;
-            margin-top: -20px;
-            margin-bottom: 30px;
-        }
-
-        .summary-box {
-            background-color: #f0fdf4;
-            border: 1px solid #bbf7d0;
-            border-left: 5px solid #22c55e;
-            padding: 20px;
-            border-radius: 8px;
-            margin-bottom: 30px;
-        }
-
-        .summary-box p {
-            margin: 0 0 10px 0;
-            color: #166534;
-            font-weight: 500;
-        }
-
-        .summary-box p:last-child {
-            margin: 0;
-        }
-
-        .summary-box ul {
-            margin: 0;
-            padding-left: 20px;
-            color: #15803d;
-        }
-
-        .summary-box li {
-            margin-bottom: 5px;
-        }
-
-        .container {
-            background: #ffffff;
-            padding: 40px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-            margin-top: 40px;
-        }
-
-        a {
-            color: #007aff;
-            text-decoration: none;
-        }
-
-        a:hover {
-            text-decoration: underline;
-        }
-
-        @media (prefers-color-scheme: dark) {
-            body {
-                background-color: #000000;
-                color: #e5e5ea;
-            }
-
-            h1,
-            h2 {
-                color: #ffffff;
-            }
-
-            .header-title h1,
-            a {
-                color: #0a84ff;
-            }
-
-            .header-title {
-                border-bottom: 2px solid #3a3a3c;
-            }
-
-            .header-title .subtitle {
-                color: #999;
-            }
-
-            .summary-box {
-                background-color: #052e16;
-                border-color: #14532d;
-                border-left-color: #22c55e;
-            }
-
-            .summary-box p,
-            .summary-box ul {
-                color: #bbf7d0;
-            }
-
-            .container {
-                background: #1c1c1e;
-                box-shadow: none;
-            }
-
-            .last-updated {
-                color: #8e8e93;
-            }
-        }
-
-        @media (max-width: 600px) {
-            .container {
-                padding: 20px;
-                margin-top: 20px;
-            }
-
-            .header-title h1 {
-                font-size: 2em;
-            }
-        }
-    </style>
+@media (max-width:900px){
+  .sum{grid-template-columns:1fr}
+  .layout{grid-template-columns:minmax(0,1fr);gap:0}
+  .toc{display:none}
+  .doc{padding:28px 22px;border-radius:26px;margin-top:20px}
+}
+</style>
 </head>
-
 <body>
-    <div class="container">
-        <div class="header-title">
-            <h1>GigTune</h1>
-            <div class="subtitle">Privacy Policy</div>
-        </div>
-        <p class="last-updated">Last updated: February 20, 2026</p>
+<div id="bar"></div>
+<nav id="nav"><div class="wrap">
+  <a class="brand" href="index.html"><img src="img/icon.png" alt="">GigTune</a>
+  <div class="navr">
+    <a class="navlink" href="support.html">Support</a>
+    <a class="navlink" href="privacy-policy.html" aria-current="page">Privacy</a>
+    <a class="navcta" href="https://apps.apple.com/app/id6759410680">Get the app</a>
+  </div>
+</div></nav>
 
-        <div class="summary-box">
-            <p><strong>🔒 Privacy at a Glance</strong></p>
-            <ul>
-                <li><strong>100% Local & Serverless:</strong> We have no servers. Your data stays on your device.</li>
-                <li><strong>No Tracking:</strong> Zero analytics, zero ads, zero hidden tracking.</li>
-                <li><strong>iCloud Sync:</strong> If you use sync, it is securely handled entirely by your own Apple ID.
-                </li>
-            </ul>
-        </div>
+<header class="top">
+  <div class="wave" data-n="28" aria-hidden="true"></div>
+  <div class="wrap">
+    <span class="eyebrow">GigTune</span>
+    <h1>Privacy Policy</h1>
+    <p>Your songs and setlists are yours. Here's exactly what happens with your data.</p>
+    <span class="date">Last updated: February 20, 2026</span>
+  </div>
+</header>
 
-        <p>This Privacy Policy describes how your information is collected, used, and shared when you use the iOS
-            application <strong>GigTune</strong> (hereinafter, the "Application").</p>
-
-        <h2>1. Information We Collect</h2>
-        <p>GigTune is built to respect your privacy to the fullest. The Application is <strong>100% serverless and
-                operates completely locally</strong> on your device. All of your data, including gigs, songs, and
-            setlists, is stored exclusively on your device or synced via your personal Apple iCloud account. <strong>We
-                do not have our own servers, nor do we collect, store, or transmit your personal data anywhere.</strong>
-        </p>
-
-        <h2>2. iCloud Sync & Backups</h2>
-        <p>If you choose to use the sync or backup features within the Application, your data will be saved using
-            Apple's iCloud service. This allows you to share information seamlessly across your own devices. All such
-            data is secured by and subject to <a href="https://www.apple.com/legal/privacy/en-ww/"
-                target="_blank">Apple's Privacy Policy</a>. As the developers, we have absolutely no access to any
-            information stored in your iCloud account.</p>
-
-        <h2>3. Apple Music Access</h2>
-        <p>The Application may request permission to access your Apple Music library to facilitate importing playlists
-            for your gigs. This access is utilized entirely locally on your device. We do not transmit, store, or
-            otherwise analyze any data from your library outside of your device.</p>
-
-        <h2>4. Third-Party Services & Analytics</h2>
-        <p>For your complete peace of mind, the Application does not integrate any third-party data analytics services
-            or advertising tracking tools. We do not share, sell, or trade your personal information because we simply
-            do not have it.</p>
-
-        <h2>5. Changes to This Privacy Policy</h2>
-        <p>We may update our Privacy Policy in the future. We advise you to review this page periodically for any
-            changes. Continuing to use the Application after any modifications indicates your acceptance of those
-            changes.</p>
-
-        <h2>6. Contact Us</h2>
-        <p>If you have any questions, concerns, or suggestions regarding this Privacy Policy, please feel free to reach
-            out to us through the App Store support channels or our website.</p>
+<main>
+  <div class="wrap">
+    <div class="sum" aria-label="Privacy at a Glance">
+      <div class="rv"><i style="background:#FDEBD8">🔒</i><b>100% Local &amp; Serverless</b>We have no servers. Your data stays on your device.</div>
+      <div class="rv"><i style="background:#FFF3D1">🚫</i><b>No Tracking</b>Zero analytics, zero ads, zero hidden tracking.</div>
+      <div class="rv"><i style="background:#F3EDE8">☁️</i><b>iCloud Sync</b>If you use sync, it is securely handled entirely by your own Apple ID.</div>
     </div>
-</body>
 
+    <div class="layout">
+      <aside class="toc" aria-label="Contents">
+        <span class="eyebrow">Contents</span>
+        <ol id="toc"></ol>
+      </aside>
+      <article class="doc">
+        <p class="intro">This Privacy Policy describes how your information is collected, used, and shared when you use the iOS application <strong>GigTune</strong> (hereinafter, the "Application").</p>
+
+        <section id="collect">
+          <h2>Information We Collect</h2>
+          <p>GigTune is built to respect your privacy to the fullest. The Application is <strong>100% serverless and operates completely locally</strong> on your device. All of your data, including gigs, songs, and setlists, is stored exclusively on your device or synced via your personal Apple iCloud account. <strong>We do not have our own servers, nor do we collect, store, or transmit your personal data anywhere.</strong></p>
+        </section>
+
+        <section id="icloud">
+          <h2>iCloud Sync &amp; Backups</h2>
+          <p>If you choose to use the sync or backup features within the Application, your data will be saved using Apple's iCloud service. This allows you to share information seamlessly across your own devices. All such data is secured by and subject to <a href="https://www.apple.com/legal/privacy/en-ww/" target="_blank" rel="noopener">Apple's Privacy Policy</a>. As the developers, we have absolutely no access to any information stored in your iCloud account.</p>
+        </section>
+
+        <section id="music">
+          <h2>Apple Music Access</h2>
+          <p>The Application may request permission to access your Apple Music library to facilitate importing playlists for your gigs. This access is utilized entirely locally on your device. We do not transmit, store, or otherwise analyze any data from your library outside of your device.</p>
+        </section>
+
+        <section id="third-party">
+          <h2>Third-Party Services &amp; Analytics</h2>
+          <p>For your complete peace of mind, the Application does not integrate any third-party data analytics services or advertising tracking tools. We do not share, sell, or trade your personal information because we simply do not have it.</p>
+        </section>
+
+        <section id="changes">
+          <h2>Changes to This Privacy Policy</h2>
+          <p>We may update our Privacy Policy in the future. We advise you to review this page periodically for any changes. Continuing to use the Application after any modifications indicates your acceptance of those changes.</p>
+        </section>
+
+        <section id="contact">
+          <h2>Contact Us</h2>
+          <p>If you have any questions, concerns, or suggestions regarding this Privacy Policy, please feel free to reach out to us through the App Store support channels or our website.</p>
+        </section>
+      </article>
+    </div>
+  </div>
+</main>
+
+<button class="totop" id="totop" type="button" aria-label="Back to top">↑</button>
+
+<footer>
+  <a href="index.html">Home</a>·<a href="support.html">Support</a>
+  <p>© 2026 GigTune. All rights reserved.</p>
+</footer>
+
+<script>
+(()=>{
+const $=(s,c=document)=>[...c.querySelectorAll(s)];
+const nav=document.getElementById('nav'), bar=document.getElementById('bar'), top=document.getElementById('totop');
+const secs=$('.doc section'), toc=document.getElementById('toc');
+
+// waveform bars, like the icon
+const H=[18,30,44,60,74,88,100,86,70,52,36,46,64,82,96,80,60,42,28,18];
+$('.wave').forEach(w=>{const n=+w.dataset.n;for(let i=0;i<n;i++){const b=document.createElement('i');b.style.setProperty('--v',H[Math.floor(i/n*H.length)]);b.style.setProperty('--d',(i*.13).toFixed(2));w.appendChild(b)}});
+
+// number the sections and build the contents list from the headings
+secs.forEach((s,i)=>{
+  const h=s.querySelector('h2'), n=i+1, label=h.textContent;
+  h.insertAdjacentHTML('afterbegin','<span>'+n+'</span>');
+  const li=document.createElement('li');
+  li.innerHTML='<a href="#'+s.id+'"><span>'+n+'</span></a>';
+  li.firstChild.append(label); toc.appendChild(li);
+});
+const links=$('#toc a');
+
+function onScroll(){
+  const y=scrollY,max=document.documentElement.scrollHeight-innerHeight;
+  bar.style.transform='scaleX('+(max>0?y/max:0)+')';
+  nav.classList.toggle('solid',y>40);
+  top.classList.toggle('on',y>innerHeight);
+  // the current section is the last one whose top has passed a third of the screen
+  let cur=0; secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.33)cur=i});
+  if(y>=max-4)cur=secs.length-1;
+  links.forEach((a,i)=>a.classList.toggle('on',i===cur));
+}
+let tick=false;
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{onScroll();tick=false})}},{passive:true});
+onScroll();
+top.addEventListener('click',()=>scrollTo({top:0,behavior:'smooth'}));
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+$('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)});
+})();
+</script>
+</body>
 </html>
